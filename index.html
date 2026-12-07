@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Rock Paper Scissors — Hand Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hand Battle home">
+        <span class="brand-icon" aria-hidden="true">✊</span>
+        <span>HAND<span class="brand-accent">BATTLE</span></span>
+      </a>
+      <span class="round-label"><span class="live-dot"></span> QUICK MATCH</span>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="intro">
+            <p class="eyebrow">THE CLASSIC, REIMAGINED</p>
+            <h1 id="game-title">Rock. Paper.<br><span>Scissors.</span></h1>
+            <p class="subtitle">Show a hand gesture or pick a move.</p>
+          </div>
+
+          <div class="scoreboard" aria-label="Score">
+            <div class="score-block">
+              <span class="score-name">YOU</span>
+              <span class="score-value" id="player-score">0</span>
+            </div>
+            <div class="score-divider" aria-hidden="true"><span>:</span></div>
+            <div class="score-block">
+              <span class="score-name">BOT</span>
+              <span class="score-value" id="computer-score">0</span>
+            </div>
+          </div>
+
+          <div class="arena" aria-live="polite" aria-atomic="true">
+            <div class="fighter">
+              <span class="fighter-label">YOU</span>
+              <div class="hand-display" id="player-hand" aria-label="Your move">✊</div>
+            </div>
+            <div class="versus" aria-hidden="true"><span>VS</span></div>
+            <div class="fighter">
+              <span class="fighter-label">BOT</span>
+              <div class="hand-display" id="computer-hand" aria-label="Computer move">✊</div>
+            </div>
+          </div>
+
+          <p class="result" id="result" role="status">Make your move!</p>
+
+          <div class="choices" aria-label="Choose your hand gesture">
+            <button class="choice" type="button" data-move="rock" aria-label="Choose rock">
+              <span class="choice-hand" aria-hidden="true">✊</span>
+              <span class="choice-name">Rock</span>
+            </button>
+            <button class="choice" type="button" data-move="paper" aria-label="Choose paper">
+              <span class="choice-hand" aria-hidden="true">✋</span>
+              <span class="choice-name">Paper</span>
+            </button>
+            <button class="choice" type="button" data-move="scissors" aria-label="Choose scissors">
+              <span class="choice-hand" aria-hidden="true">✌️</span>
+              <span class="choice-name">Scissors</span>
+            </button>
+          </div>
+
+          <button class="reset-button" id="reset-button" type="button">
+            <span aria-hidden="true">↻</span> RESET SCORE
+          </button>
+        </div>
+
+        <aside class="camera-panel" aria-label="Live gesture camera">
+          <div class="camera-heading">
+            <span class="camera-title">LIVE CAMERA</span>
+            <span class="camera-indicator" id="camera-indicator"></span>
+          </div>
+          <div class="camera-frame">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="placeholder-hand" aria-hidden="true">🖐️</span>
+              <span>Your hand goes here</span>
+            </div>
+          </div>
+          <div class="detected-move" aria-live="polite" aria-atomic="true">
+            <span class="detected-hand" id="detected-hand" aria-hidden="true">👋</span>
+            <span>
+              <span class="detected-label">DETECTED MOVE</span>
+              <span class="detected-value" id="detected-move">Camera off</span>
+            </span>
+          </div>
+          <button class="camera-button" id="camera-button" type="button">START CAMERA</button>
+          <p class="camera-help" id="camera-help">Allow camera access, then hold up rock, paper, or scissors.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>FIRST TO HAVE FUN WINS <span aria-hidden="true">✦</span></footer>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
